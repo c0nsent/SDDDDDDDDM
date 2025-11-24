@@ -1,0 +1,54 @@
+import QtQuick 2.15
+import QtQuick.Window 2.15
+import QtQuick.Controls 2.15
+import "components"
+
+Item
+{
+  id: root
+
+  height: Screen.height
+  width: Screen.width
+
+  Image
+  {
+    id: wallpaper
+
+    anchors.fill: parent
+    height: parent.height
+    width: parent.width
+    fillMode: Image.PreserveAspectCrop
+
+    source: config.Wallpaper
+
+    asynchronous: false
+    cache: true
+    mipmap: true
+    clip: true
+  }
+
+  Item
+  {
+    id: contentPanel
+
+    anchors
+    {
+      fill: parent
+      topMargin: config.Padding
+      rightMargin: config.Padding
+      bottomMargin: config.Padding
+      leftMargin: config.Padding
+    }
+
+    DateTimePanel
+    {
+      id: dateTimePanel
+
+      anchors
+      {
+        top: parent.top
+        centerIn: parent
+      }
+    }
+  }
+}
